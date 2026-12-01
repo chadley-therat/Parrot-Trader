@@ -465,7 +465,7 @@
 <div id="app">
 
   <!-- ═══════════ INVENTORY SCREEN ═══════════ -->
-  <div id="screen-inventory" class="screen">
+  <div id="screen-inventory" class="screen active">
     <div class="page-header">
       <div>
         <div class="page-title">My Binder</div>
@@ -593,27 +593,16 @@
   </div>
 
   <!-- ═══════════ DECKS SCREEN ═══════════ -->
-  <div id="screen-decks" class="screen active">
+  <div id="screen-decks" class="screen">
     <div class="page-header">
-      <div class="page-title">Decks</div>
-      <button class="btn btn-outline btn-sm" id="decks-action-btn" onclick="handleDecksAction()">+ New</button>
+      <div class="page-title">Meta</div>
+      <button class="btn btn-outline btn-sm" id="decks-action-btn" onclick="generateDecks()">Suggest</button>
     </div>
     <div class="tab-row">
-      <button class="tab-btn active" id="tab-mydecks" onclick="switchDeckTab('mydecks')">My Decks</button>
-      <button class="tab-btn" id="tab-meta" onclick="switchDeckTab('meta')">Meta</button>
+      <button class="tab-btn active" id="tab-meta" onclick="switchDeckTab('meta')">Meta</button>
       <button class="tab-btn" id="tab-cityleague" onclick="switchDeckTab('cityleague')">City League</button>
     </div>
-    <div id="mydecks-panel">
-      <!-- Import bar -->
-      <div style="padding:0.6rem 1.1rem 0;display:flex;gap:8px">
-        <button class="btn btn-outline btn-sm" style="flex:1;gap:6px;display:flex;align-items:center;justify-content:center" onclick="openLimitlessImport()">
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-          Import from Limitless
-        </button>
-      </div>
-      <div class="deck-list" id="mydecks-list"></div>
-    </div>
-    <div id="meta-deck-panel" style="display:none">
+    <div id="meta-deck-panel">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem 0.5rem;gap:8px">
         <div style="font-size:11px;color:var(--muted)" id="meta-updated-label">SVI-ASC · Jun 2026</div>
         <button onclick="refreshMetaData()" id="meta-refresh-btn"
@@ -639,24 +628,6 @@
       <div style="padding:0 1.1rem 1rem" class="cl-list" id="city-league-list"></div>
     </div>
 
-    <!-- Limitless Import Sheet -->
-    <div class="sheet-overlay" id="limitless-import-sheet">
-      <div class="sheet">
-        <div class="sheet-handle"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-          <div style="font-weight:700;font-size:1.05rem">Import from Limitless</div>
-          <button onclick="document.getElementById('limitless-import-sheet').classList.remove('open')" style="background:none;border:none;font-size:1.4rem;color:var(--muted);cursor:pointer">✕</button>
-        </div>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:0.8rem">Copy a decklist from <strong style="color:var(--text)">limitlesstcg.com/tournaments</strong> — open a tournament, click a deck list, then copy all the text. Paste it below.</p>
-        <textarea id="limitless-paste-input" placeholder="Paste decklist here…&#10;&#10;e.g.&#10;Pokémon – 14&#10;4 Dragapult ex PAF 130&#10;2 Drakloak PAF 129&#10;…" style="width:100%;height:160px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:13px;padding:10px;box-sizing:border-box;resize:none;font-family:inherit" oninput="limitlessPastePreview()"></textarea>
-        <div id="limitless-parse-preview" style="font-size:12px;color:var(--muted);margin-top:6px;min-height:16px"></div>
-        <div style="margin-top:0.8rem">
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px">Deck name</label>
-          <input id="limitless-deck-name" type="text" placeholder="e.g. Dragapult ex" style="width:100%;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-size:14px;box-sizing:border-box">
-        </div>
-        <button class="btn btn-primary btn-block" style="margin-top:1rem" onclick="confirmLimitlessImport()">Import Deck</button>
-      </div>
-    </div>
   </div>
 
   <!-- ═══════════ WISHLIST SCREEN ═══════════ -->
@@ -770,11 +741,11 @@
 
 <!-- Bottom Nav -->
 <nav id="bottom-nav">
-  <button class="nav-btn active" id="nav-decks" onclick="showScreen('decks')">
+  <button class="nav-btn" id="nav-decks" onclick="showScreen('decks')">
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="13" height="17" rx="2"/><rect x="7" y="2" width="13" height="17" rx="2" fill="none"/><path d="M8 10h6M8 14h4"/></svg>
-    <span class="nav-label">Decks</span>
+    <span class="nav-label">Meta</span>
   </button>
-  <button class="nav-btn" id="nav-inventory" onclick="showScreen('inventory')">
+  <button class="nav-btn active" id="nav-inventory" onclick="showScreen('inventory')">
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
     <span class="nav-label">Binder</span>
   </button>
@@ -848,27 +819,6 @@
   </div>
 </div>
 
-<!-- SHEET: Deck Builder -->
-<div class="sheet-overlay" id="deck-builder-sheet">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-title" id="deck-builder-title">New Deck</div>
-    <div class="form-group">
-      <label class="form-label">Deck Name</label>
-      <input type="text" class="form-input" id="deck-name-input" placeholder="My Awesome Deck">
-    </div>
-    <div class="search-wrap" style="padding:0;margin-bottom:0.6rem">
-      <svg class="search-icon" style="left:0.8rem" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="deck-card-search" placeholder="Add a card…" oninput="debounceDeckCardSearch()" style="padding-left:2.4rem">
-    </div>
-    <div id="deck-card-results" style="max-height:200px;overflow-y:auto;margin-bottom:0.8rem"></div>
-    <div id="deck-cards-list" style="max-height:280px;overflow-y:auto;margin-bottom:1rem"></div>
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-outline" onclick="closeAllSheets()" style="flex-shrink:0">Cancel</button>
-      <button class="btn btn-primary btn-block" onclick="saveDeck()">Save Deck</button>
-    </div>
-  </div>
-</div>
 
 <!-- SHEET: Theme Picker -->
 <div class="sheet-overlay" id="theme-sheet">
@@ -940,7 +890,6 @@ const POKEMON_API = (function() {
 let inventory = JSON.parse(localStorage.getItem('tcg_inventory') || '[]');
 let listings = JSON.parse(localStorage.getItem('tcg_listings') || '[]');
 let wishlist = JSON.parse(localStorage.getItem('tcg_wishlist') || '[]');
-let customDecks = JSON.parse(localStorage.getItem('tcg_custom_decks') || '[]');
 let priceCache = JSON.parse(localStorage.getItem('tcg_price_cache') || '{}');
 let cachedAiSuggestions = JSON.parse(localStorage.getItem('tcg_ai_suggestions') || 'null');
 let cachedAiTime = parseInt(localStorage.getItem('tcg_ai_time') || '0');
@@ -952,10 +901,8 @@ let sortMode = 'date-desc';
 let supertypeFilter = 'All';
 let selectMode = false;
 let selectedUids = new Set();
-let activeDeckTab = 'mydecks';
+let activeDeckTab = 'meta';
 let activeWishlistTab = 'list';
-let newDeckCards = [];
-let editingDeckId = null;
 
 // ═══ VOICE SEARCH ═══
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1081,7 +1028,6 @@ function save() {
   localStorage.setItem('tcg_inventory', JSON.stringify(inventory));
   localStorage.setItem('tcg_listings', JSON.stringify(listings));
   localStorage.setItem('tcg_wishlist', JSON.stringify(wishlist));
-  localStorage.setItem('tcg_custom_decks', JSON.stringify(customDecks));
 }
 
 // ═══ SHEETS ═══
@@ -2219,7 +2165,6 @@ function renderCalcSheet() {
   // Action buttons
   html += `<div style="display:flex;gap:8px;margin-bottom:0.5rem">
     <button class="btn btn-outline btn-block btn-sm" onclick="calcCopyList()">📋 Copy List</button>
-    <button class="btn btn-primary btn-block btn-sm" onclick="calcAddMissingFromDecks()">+ From Decks</button>
   </div>
   <button class="btn btn-outline btn-block btn-sm" onclick="closeAllSheets()">Close</button>`;
 
@@ -2263,39 +2208,6 @@ function calcCopyList() {
   navigator.clipboard.writeText(text).then(() => toast('📋 List copied to clipboard')).catch(() => toast('Could not copy to clipboard'));
 }
 
-function calcAddMissingFromDecks() {
-  // Merge missing cards from all custom decks into the calculator
-  let added = 0;
-  customDecks.forEach(deck => {
-    if (!deck.decklist) return;
-    const { cardDetails } = scoreDeck(deck, inventory);
-    cardDetails.filter(c => c.owned < c.needed).forEach(c => {
-      const need = c.needed - c.owned;
-      const existing = calcItems.find(i => i.name.toLowerCase() === c.name.toLowerCase());
-      if (existing) {
-        existing.qty = Math.max(existing.qty, need);
-      } else {
-        const ref = inventory.find(x => x.name.toLowerCase() === c.name.toLowerCase())
-                 || wishlist.find(x => x.name.toLowerCase() === c.name.toLowerCase());
-        const cached = ref?.id ? getCachedPrice(ref.id) : null;
-        calcItems.push({
-          id: ref?.id || 'deck_'+c.name,
-          name: c.name,
-          img: ref?.img || '',
-          set: ref?.set || '',
-          priceCM: ref?.marketPrice || cached?.market || 0,
-          priceTCG: ref?.tcgPlayerPrice || cached?.tcg || 0,
-          qty: need,
-          checked: true
-        });
-        added++;
-      }
-    });
-  });
-  renderCalcSheet();
-  if (added) toast(`+ ${added} missing deck card${added!==1?'s':''} added`);
-  else toast('No new missing cards to add');
-}
 
 // ═══ DECK BUILDER — Limitless TCG meta + AI theorycrafting ═══
 
@@ -2832,9 +2744,6 @@ Respond with ONLY a JSON array (no markdown, no preamble) of exactly 3 deck sugg
         </div>
         <a href="${deck.limitlessUrl}" target="_blank" style="font-size:12px;color:var(--blue);text-decoration:none">Limitless ↗</a>
       </div>
-      <div style="margin-top:8px">
-        <button class="btn btn-outline btn-block btn-sm" onclick="saveToMyDecks('meta','${deck.name.replace(/'/g,"\\'")}')">💾 Save to My Decks</button>
-      </div>
     </div>`;
   }).join('');
 
@@ -2895,7 +2804,6 @@ Respond with ONLY a JSON array (no markdown, no preamble) of exactly 3 deck sugg
 }
 
 function renderDecks() {
-  if (activeDeckTab === 'mydecks')    { renderMyDecks(); return; }
   if (activeDeckTab === 'cityleague') { renderCityLeague(); return; }
   fetchMetaData().then(ok => { if (ok && inventory.length >= 1) generateDecks(); });
   if (inventory.length >= 1) generateDecks();
@@ -3098,37 +3006,6 @@ function addVaultCardToWishlist(uid) {
 }
 
 // Returns count of cards added; silentMode=true skips confirm/toast
-function wishlistMissingCards(deckId, silentMode = false) {
-  const deck = customDecks.find(d => d.id === deckId);
-  if (!deck || !deck.decklist) return 0;
-  const { cardDetails } = scoreDeck(deck, inventory);
-  const missing = cardDetails.filter(c => c.owned < c.needed);
-  if (!missing.length) {
-    if (!silentMode) toast('No missing cards!');
-    return 0;
-  }
-  let added = 0;
-  missing.forEach(c => {
-    const needed = c.needed - c.owned;
-    const exists = wishlist.find(w => w.name.toLowerCase() === c.name.toLowerCase());
-    if (exists) {
-      exists.qty = Math.max(exists.qty || 1, needed);
-    } else {
-      const ref = inventory.find(x => x.name.toLowerCase() === c.name.toLowerCase());
-      wishlist.push({
-        id: 'wish_deck_' + Date.now() + '_' + added,
-        name: c.name, img: ref?.img || '', imgLg: ref?.imgLg || ref?.img || '',
-        set: ref?.set || '', types: ref?.types || [], rarity: ref?.rarity || '',
-        marketPrice: ref?.marketPrice || 0, legalities: ref?.legalities || {},
-        addedAt: Date.now(), qty: needed
-      });
-      added++;
-    }
-  });
-  save(); renderWishlist();
-  if (!silentMode) toast(`♡ ${missing.length} missing card${missing.length!==1?'s':''} added to wishlist`);
-  return missing.length;
-}
 
 // ═══ DELETE VAULT ═══
 function deleteVault() {
@@ -3348,333 +3225,14 @@ function handleWishlistAction() {
 // ═══ DECK TABS ═══
 function switchDeckTab(tab) {
   activeDeckTab = tab;
-  document.getElementById('mydecks-panel').style.display      = tab === 'mydecks'     ? '' : 'none';
-  document.getElementById('meta-deck-panel').style.display    = tab === 'meta'        ? '' : 'none';
-  document.getElementById('cityleague-panel').style.display   = tab === 'cityleague'  ? '' : 'none';
-  document.getElementById('tab-mydecks').classList.toggle('active',     tab === 'mydecks');
-  document.getElementById('tab-meta').classList.toggle('active',        tab === 'meta');
-  document.getElementById('tab-cityleague').classList.toggle('active',  tab === 'cityleague');
+  document.getElementById('meta-deck-panel').style.display   = tab === 'meta'       ? '' : 'none';
+  document.getElementById('cityleague-panel').style.display  = tab === 'cityleague' ? '' : 'none';
+  document.getElementById('tab-meta').classList.toggle('active',       tab === 'meta');
+  document.getElementById('tab-cityleague').classList.toggle('active', tab === 'cityleague');
   const btn = document.getElementById('decks-action-btn');
-  if (btn) {
-    btn.textContent = tab === 'meta' ? 'Suggest' : '+ New';
-    btn.style.display = tab === 'cityleague' ? 'none' : '';
-  }
-  if (tab === 'mydecks')    renderMyDecks();
+  if (btn) btn.style.display = tab === 'cityleague' ? 'none' : '';
   if (tab === 'meta')       { fetchMetaData().then(ok => { if (ok && inventory.length >= 1) generateDecks(); }); }
   if (tab === 'cityleague') renderCityLeague();
-}
-function handleDecksAction() {
-  if (activeDeckTab === 'meta') generateDecks();
-  else openNewDeckBuilder();
-}
-
-// ═══ LIMITLESS IMPORT ═══
-function openLimitlessImport() {
-  document.getElementById('limitless-paste-input').value = '';
-  document.getElementById('limitless-deck-name').value = '';
-  document.getElementById('limitless-parse-preview').textContent = '';
-  document.getElementById('limitless-import-sheet').classList.add('open');
-  // Try to read clipboard automatically
-  if (navigator.clipboard && navigator.clipboard.readText) {
-    navigator.clipboard.readText().then(text => {
-      if (text && text.trim()) {
-        document.getElementById('limitless-paste-input').value = text;
-        limitlessPastePreview();
-      }
-    }).catch(() => {});
-  }
-}
-
-function parseLimitlessList(raw) {
-  const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-  const result = { pokemon: [], trainer: [], energy: [] };
-  let section = null;
-  // Section header patterns: "Pokémon – 14", "Trainer – 32", "Energy – 14", "Total – 60"
-  const sectionRe = /^(pok[eé]mon|trainer|energy|total)\s*[–\-]\s*\d+/i;
-  // Card line: "4 Dragapult ex PAF 130" or "4 Dragapult ex PAF"
-  const cardRe = /^(\d+)\s+(.+?)(?:\s+[A-Z]{2,4}\s+\d+\w*)?(?:\s+[A-Z]{2,4})?$/;
-
-  for (const line of lines) {
-    if (sectionRe.test(line)) {
-      const l = line.toLowerCase();
-      if (l.startsWith('pok')) section = 'pokemon';
-      else if (l.startsWith('tra')) section = 'trainer';
-      else if (l.startsWith('ene')) section = 'energy';
-      else section = null;
-      continue;
-    }
-    if (!section) continue;
-    // Strip set code + collector number from end: "4 Dragapult ex PAF 130" → "4 Dragapult ex"
-    const stripped = line.replace(/\s+[A-Z]{2,5}\s+\d+\w*$/, '').replace(/\s+[A-Z]{2,5}$/, '');
-    const m = stripped.match(/^(\d+)\s+(.+)$/);
-    if (m) {
-      const qty = parseInt(m[1]);
-      const name = m[2].trim();
-      if (qty > 0 && name) result[section].push({ name, qty });
-    }
-  }
-  return result;
-}
-
-function limitlessPastePreview() {
-  const text = document.getElementById('limitless-paste-input').value;
-  const preview = document.getElementById('limitless-parse-preview');
-  if (!text.trim()) { preview.textContent = ''; return; }
-  const parsed = parseLimitlessList(text);
-  const p = parsed.pokemon.length, t = parsed.trainer.length, e = parsed.energy.length;
-  const total = parsed.pokemon.reduce((s,c)=>s+c.qty,0) + parsed.trainer.reduce((s,c)=>s+c.qty,0) + parsed.energy.reduce((s,c)=>s+c.qty,0);
-  if (!p && !t && !e) {
-    preview.style.color = 'var(--red)'; preview.textContent = 'Could not parse — paste the full decklist text'; return;
-  }
-  preview.style.color = 'var(--green)';
-  preview.textContent = `Parsed: ${p} Pokémon · ${t} Trainer · ${e} Energy · ${total} total cards`;
-  // Auto-suggest name from first Pokémon
-  const nameInput = document.getElementById('limitless-deck-name');
-  if (!nameInput.value && parsed.pokemon.length) nameInput.value = parsed.pokemon[0].name;
-}
-
-function confirmLimitlessImport() {
-  const text = document.getElementById('limitless-paste-input').value;
-  const name = document.getElementById('limitless-deck-name').value.trim() || 'Imported Deck';
-  if (!text.trim()) { toast('Paste a decklist first'); return; }
-  const decklist = parseLimitlessList(text);
-  const total = decklist.pokemon.reduce((s,c)=>s+c.qty,0) + decklist.trainer.reduce((s,c)=>s+c.qty,0) + decklist.energy.reduce((s,c)=>s+c.qty,0);
-  if (!total) { toast('Could not parse decklist — check the format'); return; }
-  const deck = {
-    id: 'custom_' + Date.now(),
-    name,
-    decklist,
-    createdAt: Date.now()
-  };
-  customDecks.unshift(deck);
-  save();
-  document.getElementById('limitless-import-sheet').classList.remove('open');
-  renderMyDecks();
-  toast(`✓ "${name}" imported — ${total} cards`);
-}
-
-// ═══ CUSTOM DECKS ═══
-const deckCardCache = [];
-let deckSearchTimeout2 = null;
-
-function renderMyDecks() {
-  const list = document.getElementById('mydecks-list');
-  if (!list) return;
-  if (!customDecks.length) {
-    list.innerHTML = `<div class="empty"><div class="empty-icon">🃏</div><h3>No custom decks yet</h3><p>Tap "+ New" to build your first deck</p></div>`;
-    return;
-  }
-  list.innerHTML = customDecks.map(deck => {
-    const { pct, totalOwned, totalNeeded, cardDetails } = scoreDeck(deck, inventory);
-    const pctInt = Math.round(pct * 100);
-    const barColor = pctInt >= 80 ? 'var(--green)' : pctInt >= 60 ? 'var(--accent)' : pctInt >= 30 ? 'var(--blue)' : 'var(--muted)';
-    const dl = deck.decklist || { pokemon:[], trainer:[], energy:[] };
-    const totalCards = [...dl.pokemon, ...dl.trainer, ...dl.energy].reduce((s,c)=>s+c.qty, 0);
-    const missingCount = cardDetails.filter(c => c.owned < c.needed).length;
-    return `<div class="deck-card">
-      <div class="deck-header">
-        <div>
-          <div class="deck-name">${deck.name}</div>
-          <div class="deck-type">${totalCards} cards · Custom</div>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <button class="btn btn-outline btn-sm" onclick="openNewDeckBuilder('${deck.id}')">Edit</button>
-          <button style="background:transparent;border:1px solid var(--red);color:var(--red);border-radius:50px;padding:0.4rem 0.75rem;font-size:12px;cursor:pointer" onclick="deleteCustomDeck('${deck.id}')">✕</button>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px">
-        <span>Binder coverage</span>
-        <span style="color:${barColor};font-weight:600">${pctInt}% (${totalOwned}/${totalNeeded})</span>
-      </div>
-      <div style="height:5px;background:var(--surface3);border-radius:3px;overflow:hidden;margin-bottom:0.8rem">
-        <div style="height:100%;width:${pctInt}%;background:${barColor};border-radius:3px"></div>
-      </div>
-      ${renderDeckList(deck, inventory)}
-      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
-        ${missingCount > 0
-          ? `<button class="btn btn-outline btn-block btn-sm" onclick="wishlistMissingCards('${deck.id}')">♡ Wishlist ${missingCount} missing card${missingCount!==1?'s':''}</button>`
-          : `<div style="font-size:12px;color:var(--green);font-weight:600;text-align:center">✓ You own every card in this deck</div>`}
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function deleteCustomDeck(id) {
-  if (!confirm('Delete this deck?')) return;
-  customDecks = customDecks.filter(d => d.id !== id);
-  save();
-  renderMyDecks();
-  toast('Deck deleted');
-}
-
-function openNewDeckBuilder(deckId) {
-  editingDeckId = deckId || null;
-  newDeckCards = [];
-  if (deckId) {
-    const deck = customDecks.find(d => d.id === deckId);
-    if (deck && deck.decklist) {
-      const toFlat = (arr, type) => arr.map(c => ({ name:c.name, qty:c.qty, supertype:type, img:c.img||'' }));
-      newDeckCards = [
-        ...toFlat(deck.decklist.pokemon, 'Pokémon'),
-        ...toFlat(deck.decklist.trainer, 'Trainer'),
-        ...toFlat(deck.decklist.energy, 'Energy')
-      ];
-      document.getElementById('deck-builder-title').textContent = 'Edit Deck';
-      document.getElementById('deck-name-input').value = deck.name;
-    }
-  } else {
-    document.getElementById('deck-builder-title').textContent = 'New Deck';
-    document.getElementById('deck-name-input').value = '';
-  }
-  deckCardCache.length = 0;
-  document.getElementById('deck-card-search').value = '';
-  document.getElementById('deck-card-results').innerHTML = '';
-  renderDeckBuilderCards();
-  document.getElementById('deck-builder-sheet').classList.add('open');
-}
-
-function inferSupertype(card) {
-  if (card.supertype) return card.supertype;
-  if (card.attacks && card.attacks.length) return 'Pokémon';
-  if ((card.name||'').toLowerCase().includes('energy')) return 'Energy';
-  return 'Trainer';
-}
-
-function debounceDeckCardSearch() {
-  clearTimeout(deckSearchTimeout2);
-  deckSearchTimeout2 = setTimeout(searchDeckCards, 250);
-}
-
-async function searchDeckCards() {
-  const q = document.getElementById('deck-card-search').value.trim();
-  const el = document.getElementById('deck-card-results');
-  if (q.length < 2) { el.innerHTML = ''; deckCardCache.length = 0; return; }
-  deckCardCache.length = 0;
-  const ql = q.toLowerCase();
-  const seen = new Set();
-  const vaultMatches = inventory.filter(c => {
-    if (!c.name.toLowerCase().includes(ql) && !c.set.toLowerCase().includes(ql)) return false;
-    if (seen.has(c.name)) return false;
-    seen.add(c.name); return true;
-  }).slice(0, 4);
-  vaultMatches.forEach(c => deckCardCache.push({ name:c.name, supertype:inferSupertype(c), img:c.img }));
-  let html = vaultMatches.map((c,i) => `
-    <div class="result-item" onclick="addCardToDeckByIdx(${i})">
-      <img src="${c.img}" loading="lazy" onerror="this.style.display='none'">
-      <div class="result-info">
-        <div class="result-name">${c.name}</div>
-        <div class="result-set">${c.set} · ${inferSupertype(c)}</div>
-      </div>
-      <div style="color:var(--green);font-weight:700;font-size:18px;line-height:1">+</div>
-    </div>`).join('');
-  el.innerHTML = html || '<div style="font-size:13px;color:var(--muted);padding:6px 0">Searching...</div>';
-  try {
-    const cards = await fetchApiCards(q);
-    const offset = deckCardCache.length;
-    cards.slice(0,8).forEach(c => deckCardCache.push({ name:c.name, supertype:c.supertype||inferSupertype(c), img:c.images?.small||'' }));
-    const apiHtml = cards.slice(0,8).map((c,i) => `
-      <div class="result-item" onclick="addCardToDeckByIdx(${offset+i})">
-        <img src="${c.images?.small||''}" loading="lazy" onerror="this.style.display='none'">
-        <div class="result-info">
-          <div class="result-name">${c.name}</div>
-          <div class="result-set">${c.set?.name||''} · ${c.supertype||'Unknown'}</div>
-        </div>
-        <div style="color:var(--accent);font-weight:700;font-size:18px;line-height:1">+</div>
-      </div>`).join('');
-    if (cards.length) {
-      el.innerHTML = (vaultMatches.length ? html + '<div style="font-size:10px;color:var(--muted);padding:5px 0 3px;text-transform:uppercase;letter-spacing:0.1em;font-weight:700">All Cards</div>' : '') + apiHtml;
-    } else if (!vaultMatches.length) {
-      el.innerHTML = '<div style="font-size:13px;color:var(--muted);padding:6px 0">No cards found</div>';
-    }
-  } catch(e) {
-    if (!vaultMatches.length) el.innerHTML = '<div style="font-size:13px;color:var(--red);padding:6px 0">Search failed</div>';
-  }
-}
-
-function addCardToDeckByIdx(idx) {
-  const card = deckCardCache[idx];
-  if (!card) return;
-  const existing = newDeckCards.find(c => c.name === card.name);
-  if (existing) { existing.qty++; toast(`+1 ${card.name} (${existing.qty}×)`); }
-  else { newDeckCards.push({ ...card, qty:1 }); toast(`Added ${card.name}`); }
-  document.getElementById('deck-card-search').value = '';
-  document.getElementById('deck-card-results').innerHTML = '';
-  deckCardCache.length = 0;
-  renderDeckBuilderCards();
-}
-
-function adjustDeckQty(idx, delta) {
-  if (idx < 0 || idx >= newDeckCards.length) return;
-  newDeckCards[idx].qty = Math.max(0, newDeckCards[idx].qty + delta);
-  if (newDeckCards[idx].qty === 0) newDeckCards.splice(idx, 1);
-  renderDeckBuilderCards();
-}
-
-function renderDeckBuilderCards() {
-  const el = document.getElementById('deck-cards-list');
-  if (!el) return;
-  const total = newDeckCards.reduce((s,c)=>s+c.qty, 0);
-  const pokemon  = newDeckCards.filter(c => c.supertype === 'Pokémon');
-  const trainers = newDeckCards.filter(c => c.supertype === 'Trainer');
-  const energy   = newDeckCards.filter(c => c.supertype === 'Energy');
-  const sec = (title, arr) => {
-    if (!arr.length) return '';
-    const tot = arr.reduce((s,c)=>s+c.qty,0);
-    return `<div style="margin-bottom:10px">
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;margin-bottom:4px">
-        <span>${title}</span><span>${tot}</span>
-      </div>
-      ${arr.map(c => {
-        const idx = newDeckCards.indexOf(c);
-        return `<div class="deck-builder-card">
-          <img src="${c.img||''}" loading="lazy" onerror="this.style.display='none'" style="width:36px;border-radius:4px;flex-shrink:0">
-          <div class="deck-builder-card-info"><div class="deck-builder-card-name">${c.name}</div></div>
-          <div class="db-qty-control">
-            <button onclick="adjustDeckQty(${idx},-1)">−</button>
-            <span>${c.qty}</span>
-            <button onclick="adjustDeckQty(${idx},1)">+</button>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>`;
-  };
-  const totalColor = total === 60 ? 'var(--green)' : total > 60 ? 'var(--red)' : 'var(--accent)';
-  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;padding:0 0 8px;border-bottom:1px solid var(--border2);margin-bottom:8px">
-    <span>Cards in deck</span><span style="color:${totalColor}">${total}/60</span>
-  </div>
-  ${sec('Pokémon', pokemon)}${sec('Trainer', trainers)}${sec('Energy', energy)}
-  ${!newDeckCards.length ? '<div style="text-align:center;color:var(--muted);font-size:13px;padding:1.5rem 0">Search above to add cards</div>' : ''}`;
-}
-
-function saveDeck() {
-  const name = document.getElementById('deck-name-input').value.trim();
-  if (!name) { toast('Enter a deck name'); return; }
-  if (!newDeckCards.length) { toast('Add at least one card'); return; }
-  const decklist = {
-    pokemon: newDeckCards.filter(c=>c.supertype==='Pokémon').map(c=>({name:c.name,qty:c.qty,img:c.img||''})),
-    trainer: newDeckCards.filter(c=>c.supertype==='Trainer').map(c=>({name:c.name,qty:c.qty,img:c.img||''})),
-    energy:  newDeckCards.filter(c=>c.supertype==='Energy').map(c=>({name:c.name,qty:c.qty,img:c.img||''}))
-  };
-  if (editingDeckId) {
-    const idx = customDecks.findIndex(d => d.id === editingDeckId);
-    if (idx >= 0) customDecks[idx] = { ...customDecks[idx], name, decklist };
-    else customDecks.push({ id: editingDeckId, name, createdAt: Date.now(), decklist });
-  } else {
-    customDecks.push({ id:'deck_'+Date.now()+'_'+Math.random().toString(36).substr(2,4), name, createdAt:Date.now(), decklist });
-  }
-  save();
-  closeAllSheets();
-  renderMyDecks();
-  // Auto-wishlist missing cards
-  const savedDeck = editingDeckId
-    ? customDecks.find(d => d.id === editingDeckId)
-    : customDecks[customDecks.length - 1];
-  if (savedDeck) {
-    const added = wishlistMissingCards(savedDeck.id, true);
-    toast(added > 0 ? `✓ "${name}" saved · ♡ ${added} missing card${added!==1?'s':''} wishlisted` : `✓ "${name}" saved`);
-  } else {
-    toast(`✓ "${name}" saved`);
-  }
 }
 
 // ═══ THEME ═══
@@ -4155,7 +3713,6 @@ function renderCityLeague() {
               <span id="${dlId}-arrow" style="display:inline-block;transition:transform 0.2s">▶</span>
               Decklist (${totP}P/${totT}T/${totE}E)
             </button>
-            <button class="btn btn-outline btn-sm" style="font-size:11px;padding:3px 10px" onclick="saveToMyDecks('city','${r.id}:${p.place}')">💾 Save</button>
           </div>
           <div class="dl-body" id="${dlId}" style="margin-top:6px">
             ${buildDlSection('Pokémon', p.decklist.pokemon)}
@@ -4206,46 +3763,6 @@ function toggleCLDl(id) {
   if (arrow) arrow.style.transform = open ? 'rotate(90deg)' : 'rotate(0deg)';
 }
 
-function saveToMyDecks(source, key) {
-  let srcName, srcDecklist;
-  if (source === 'meta') {
-    const deck = META_DECKS.find(d => d.name === key);
-    if (!deck) return;
-    srcName     = deck.name;
-    srcDecklist = deck.decklist;
-  } else if (source === 'city') {
-    const [evId, placeStr] = key.split(':');
-    const ev = CITY_LEAGUE_RESULTS.find(r => r.id === evId);
-    if (!ev) return;
-    const p = ev.placements.find(pl => pl.place === parseInt(placeStr));
-    if (!p || !p.decklist) return;
-    const placeLabel = p.place === 1 ? '1st' : p.place === 2 ? '2nd' : p.place === 3 ? '3rd' : `${p.place}th`;
-    srcName     = `${p.deck} — ${ev.event} (${placeLabel})`;
-    srcDecklist = p.decklist;
-  } else return;
-
-  // Build cards array matching customDecks format
-  const cards = [
-    ...(srcDecklist.pokemon || []).map(c => ({ name: c.name, qty: c.qty, supertype: 'Pokémon' })),
-    ...(srcDecklist.trainer || []).map(c => ({ name: c.name, qty: c.qty, supertype: 'Trainer' })),
-    ...(srcDecklist.energy  || []).map(c => ({ name: c.name, qty: c.qty, supertype: 'Energy' })),
-  ];
-
-  // Avoid duplicates by name
-  const exists = customDecks.find(d => d.name === srcName);
-  if (exists) { toast(`"${srcName}" is already in My Decks`); return; }
-
-  const newDeck = {
-    id: 'deck_' + Date.now(),
-    name: srcName,
-    createdAt: Date.now(),
-    cards,
-    decklist: srcDecklist,
-  };
-  customDecks.push(newDeck);
-  save();
-  toast(`✓ Saved "${srcName}" to My Decks`);
-}
 
 // ═══ LIVE SCAN ═══
 let scanStream = null;
